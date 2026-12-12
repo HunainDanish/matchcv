@@ -2,6 +2,8 @@
 
 An Expo / React Native app that checks how well a CV matches a job post and tells you what to fix. It runs fully on the device: no server, no API keys, nothing uploaded.
 
+**Try it on the web:** https://matchcv-tawny-omega.vercel.app · **Privacy policy:** https://matchcv-tawny-omega.vercel.app/privacy
+
 ## How the matching works
 
 `src/match/engine.ts`, pure TypeScript:
@@ -42,7 +44,7 @@ You need: a free [Expo account](https://expo.dev/signup) and a [Google Play deve
    ```
    EAS creates and keeps the signing key for you. Download the `.aab` when it finishes.
 4. **Create the app in Play Console**: name, default language, App, Free. Fill in everything in `store/play-listing.md` (listing, graphics, privacy policy, app content, data safety).
-5. **Host the privacy policy**: push this repo to GitHub as public and use the link to `PRIVACY.md`, or paste it into any public page.
+5. **Privacy policy URL**: use https://matchcv-tawny-omega.vercel.app/privacy (served from `public/privacy.html`; keep it in step with `PRIVACY.md`).
 6. **Upload the first build by hand**: Testing → Closed testing → create a track → upload the `.aab`. (Google requires the first upload to be manual; later ones can use `eas submit`.)
 7. **Closed test**: new personal developer accounts must run a closed test with **at least 12 testers opted in for 14 days in a row** before they can apply for production access. Add testers' Gmail addresses and share the opt-in link.
 8. **Apply for production** from the Dashboard once the 14 days are done, then roll out.

@@ -32,7 +32,7 @@ MatchCV only suggests adding skills you really have. The score is an estimate of
 **Category:** Business (or Productivity)
 **Tags:** Job search, Productivity
 **Contact email:** your developer email
-**Privacy policy URL:** a public link to PRIVACY.md (see README)
+**Privacy policy URL:** https://matchcv-tawny-omega.vercel.app/privacy
 
 ## Graphics
 - App icon 512×512: `store/play-icon-512.png`
