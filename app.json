@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.hunaindanish.matchcv"
@@ -22,6 +22,8 @@
       "permissions": []
     },
     "web": {
+      "bundler": "metro",
+      "output": "single",
       "favicon": "./assets/favicon.png"
     },
     "description": "Check how well your CV matches a job post and what to fix before you apply.",
@@ -34,7 +36,13 @@
           "backgroundColor": "#1C2B3D"
         }
       ],
-      "expo-font"
-    ]
+      "expo-font",
+      "expo-router",
+      "expo-web-browser"
+    ],
+    "scheme": "matchcv",
+    "experiments": {
+      "typedRoutes": false
+    }
   }
 }

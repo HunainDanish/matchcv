@@ -1,10 +1,31 @@
 # MatchCV
 
-An Expo / React Native app that checks how well a CV matches a job post and tells you what to fix. It runs fully on the device: no server, no API keys, nothing uploaded.
+An Expo / React Native app that checks how well a CV matches a job post, tells you what to fix, and tracks your applications. Android, iOS and web from one codebase, with an optional Supabase backend for accounts, sync and AI.
 
 **Try it on the web:** https://matchcv-tawny-omega.vercel.app · **Privacy policy:** https://matchcv-tawny-omega.vercel.app/privacy
 
-## How the matching works
+## Features
+
+- **Instant match check, on the device**: score, breakdown, skills found and missing, and margin-note tips. No account needed.
+- **History, My CVs and a job tracker**: every check is saved; keep a CV per kind of role; track jobs from Saved to Offer.
+- **Accounts and sync** (Supabase): sign in with an emailed 6-digit code; CVs, checks and jobs sync across devices.
+- **AI review** (Supabase Edge Function + Claude): embeddings match each requirement to the closest CV line, then Claude judges the matches and writes a tailored summary, stronger bullets and honest advice for gaps.
+- **PDF and Word upload**: text is extracted on the server and the file is discarded.
+- Onboarding, light and dark themes, account deletion.
+
+## Project layout
+
+| Path | What it is |
+|---|---|
+| `src/app/` | Screens (Expo Router): tabs for Check, History, My CVs, Jobs, Account; detail screens; sign-in; onboarding |
+| `src/match/` | The on-device matching engine and its skill list |
+| `src/data/` | Local storage, Supabase client and sync (newest change wins) |
+| `src/ai/api.ts` | Calls to the AI review and file upload functions |
+| `src/components/`, `src/theme/` | UI kit and the light/dark "recruiter's markup" theme |
+| `supabase/migrations/` | Tables `cvs`, `checks`, `jobs`, `ai_runs`, each locked to its owner with row level security |
+| `supabase/functions/` | `analyze` (AI review), `extract-cv` (PDF/DOCX to text), `delete-account` |
+
+## How the on-device matching works
 
 `src/match/engine.ts`, pure TypeScript:
 
@@ -23,6 +44,34 @@ npx expo start          # scan the QR code with Expo Go on your phone
 npm run web             # or try it in a browser
 npx tsx scripts/check-engine.ts   # print the engine's output for the sample
 ```
+
+Without Supabase settings the app runs fully offline; the Account tab says sync isn't set up.
+
+## Set up the backend (Supabase)
+
+1. Create a free project at [supabase.com](https://supabase.com/dashboard).
+2. Log in and link this folder:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref <your-project-ref>
+   ```
+3. Create the tables, apply the auth settings (6-digit code email) and deploy the functions:
+   ```bash
+   npx supabase db push
+   npx supabase config push
+   npx supabase functions deploy
+   ```
+4. Give the AI function a Claude API key (from [console.anthropic.com](https://console.anthropic.com)). Type it yourself; never commit it:
+   ```bash
+   npx supabase secrets set ANTHROPIC_API_KEY=<your key>
+   ```
+   Each signed-in user gets 10 AI reviews a day (`DAILY_LIMIT` in `supabase/functions/analyze/index.ts`).
+5. Copy `.env.example` to `.env.local` and fill in the project URL and anon/publishable key. Add the same two variables in Vercel (Project → Settings → Environment Variables) and as EAS environment variables for app builds:
+   ```bash
+   npx eas-cli@latest env:create --name EXPO_PUBLIC_SUPABASE_URL --value <url> --environment production --environment preview --visibility plaintext
+   npx eas-cli@latest env:create --name EXPO_PUBLIC_SUPABASE_KEY --value <key> --environment production --environment preview --visibility plaintext
+   ```
+6. In Supabase → Authentication, the free built-in email sender allows only a few emails an hour. Before launch, add your own SMTP (e.g. Resend) under Authentication → Emails → SMTP.
 
 ## Publish to Google Play
 

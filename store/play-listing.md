@@ -42,8 +42,12 @@ MatchCV only suggests adding skills you really have. The score is an estimate of
 ## App content answers (Policy → App content)
 - **Privacy policy:** link above
 - **Ads:** No ads
-- **App access:** All functionality is available without special access
+- **App access:** Core features work without signing in. Sync, AI review and PDF upload need a free account: anyone can create one in the app with an email address and the 6-digit code emailed to them, so no test login is needed.
 - **Content rating:** fill in the questionnaire; it's a utility with no user-generated content shared with others → Everyone
 - **Target audience:** 18 and over
-- **Data safety:** No data collected, no data shared. (Text is processed on the device only.)
+- **Data safety:**
+  - Data collected (only when the user signs in): **Email address** (Personal info) for Account management and App functionality; **Other user-generated content** (CV text, job posts, notes) for App functionality. Not optional for the signed-in features; sign-in itself is optional.
+  - Data shared: none. (Anthropic and Supabase process data on our behalf as service providers, which Play does not count as sharing.)
+  - Encrypted in transit: Yes. Users can request deletion: Yes, in the app (Account → Delete my account) and via the contact email.
+- **Account deletion URL:** https://matchcv-tawny-omega.vercel.app/privacy (the "Deleting your data" section).
 - **Government app / financial features / health:** No
